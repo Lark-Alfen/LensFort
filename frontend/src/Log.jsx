@@ -61,6 +61,9 @@ export default function Log({ onClick, url, date }) {
   const formatDate = (isoString) => {
     try {
       const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) {
+        return { time: "Unknown", date: "Unknown" };
+      }
       return {
         time: date.toLocaleTimeString('en-US', {
           hour: '2-digit', 
